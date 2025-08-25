@@ -1,0 +1,309 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url(img/5_background/background-desert2.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+canvas {
+    background-color: black;
+    display: block;
+    border: 2px solid #ff6d1f;
+    border-radius: 20px;
+}
+
+.stage {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    border-radius: 17px;
+
+
+}
+
+.ingameControl {
+    position: absolute;
+    right: 10px;
+    top: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 4;
+    height: 15%;
+    width: 20%;
+}
+
+.ingameBtn {
+    height: 40%;
+    width: auto;
+    cursor: pointer;
+    transition: all 225ms ease-in-out;
+}
+
+.ingameBtn:last-child {
+    height: 34%;
+}
+
+.ingameBtn:hover {
+    height: 45%;
+    transition: all 225ms ease-in-out;
+}
+
+.ingameBtn img {
+    height: 100%;
+    width: 100%;
+    color: white;
+}
+
+.mobileControl {
+    position: absolute;
+    bottom: 2%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    height: 10%;
+    width: 100%;
+}
+
+.leftSide,
+.rightSide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+
+.mobileBtn {
+    height: 100%;
+}
+
+.mobileBtn img {
+    padding: 0 10px;
+    height: 100%;
+    width: auto;
+}
+
+.leftSide .mobileBtn:first-child img {
+    transform: rotate(180deg);
+}
+
+.startScreen {
+    position: absolute;
+    z-index: 3;
+    aspect-ratio: 720/480 ;
+    height: 480px;
+    width: 720px;
+
+    background-image: url(img/9_intro_outro_screens/start/startscreen_2.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    margin-top: 2px;
+
+}
+
+.startBtn {
+    margin-top: 60px;
+    border-radius: 25px;
+    width: 50px;
+    height: 50px;
+    padding: 2% 10%;
+    align-self: bottom;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.startBtn img {
+    height: 90%;
+    width: 90%;
+    z-index: 6;
+}
+
+.startBtn img:hover {
+    height: 110%;
+    width: 110%;
+}
+
+.pulsating {
+    animation-name: pulsating;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+
+@keyframes pulsating {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.howToPlay {
+    display: flex;
+    color: rgb(255, 255, 244);
+    width: 90%;
+    margin-bottom: 2%;
+    height: 7%;
+    align-items: space-around;
+
+}
+
+.htpContainer {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: space-around;
+
+}
+
+.htpBox {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    gap: 8px;
+}
+
+.htpBoxJump {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    gap: 8px;
+}
+
+.htpBox img {
+    height: 40px;
+    width: 40px;
+}
+
+.htpBox:first-child img {
+    rotate: 180deg;
+}
+
+.htpBoxJump img {
+    height: 40px;
+    width: 30px;
+    rotate: 270deg;
+}
+
+.endScreen{
+    position: absolute;
+    height: 100%;
+    z-index: 5;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    display: none;
+}
+
+.endScreen img{
+    height: 100%;
+    width: 100%;
+}
+
+.endScreenBtn{
+    z-index: 6;
+    position: absolute;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    display: none;
+
+}
+.endScreenBtn img{
+    height: 15%;
+    margin-bottom: 70%;
+}
+
+.endScreenBtn:hover img{
+    height: 16%;
+    transition: all 225ms ease-in-out;
+    margin-bottom: 70%;
+}
+
+.d-none {
+    display: none;
+}
+
+#loadingScreen {
+    background-color: rgba(0, 0, 0, 0.2);
+    position: fixed;
+    width: 720px;
+    height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.loadingCircle {
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    border-top: 8px solid #e2c233;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media only screen and (min-width: 700px) {
+    .mobileControl{
+        display:none;
+    }
+}
+
+@media only screen and (max-width: 720px) {
+    canvas {
+        width: 100%;
+        border: none;
+    }
+    .startScreen {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media only screen and (max-height: 480px) {
+    canvas {
+        height: 100vh;
+        width: auto;
+    }
+}

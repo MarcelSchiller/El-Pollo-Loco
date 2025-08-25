@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width" , initial-scale="1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="./img/favicon.png" sizes="any">
+
+    <script src="js/audio.js"></script>
+    <script src="models/keyboard.class.js"></script>
+    <script src="js/game.js"></script>
+    <script src="models/drawable-object.class.js"></script>
+    <script src="models/moveable-object.class.js"></script>
+    <script src="models/chicken.class.js"></script>
+    <script src="models/cloud.class.js"></script>
+    <script src="models/background-object.class.js"></script>
+    <script src="models/status-bar.class.js"></script>
+    <script src="models/bottle-bar.class.js"></script>
+    <script src="models/health-bar.class.js"></script>
+    <script src="models/coin-bar.class.js"></script>
+    <script src="models/coin.class.js"></script>
+    <script src="models/cactus.class.js"></script>
+    <script src="models/bottle.class.js"></script>
+    <script src="models/world.class.js"></script>
+    <script src="models/endboss.class.js"></script>
+    <script src="models/character.class.js"></script>
+    <script src="models/throwable-object.class.js"></script>
+    <script src="models/level.class.js"></script>
+    <script src="levels/level1.js"></script>
+
+
+    <title>El Pollo Loco</title>
+</head>
+
+<body onload="showStartScreen()">
+    <div class="stage" id="stage">
+
+        <div class="ingameControl" id="ingameControl" style="right: auto;">
+            <div class="ingameBtn" id="stopGameBtn">
+                <img src="img/10_buttons/arrow2.png" onclick="showStartScreen()" alt="">
+            </div>
+            <div class="ingameBtn" id="ingameAudioBtn" onclick="toggleSound()">
+                <img id="audioIcon" src="img/10_buttons/mute.png" alt="">
+            </div>
+            <div class="ingameBtn" id="ingameFullscreen" onclick="enterFullscreen('stage')">
+                <img src="img/10_buttons/fullscreen.png" alt="">
+            </div>
+        </div>
+
+
+
+        <div class="mobileControl" id="mobileControl">
+            <div class="leftSide">
+                <div class="mobileBtn" id="arrowLeft">
+                    <img src="img/10_buttons/arrow-mobile-btn.png" alt="">
+                </div>
+                <div class="mobileBtn" id="arrowRight">
+                    <img src="img/10_buttons/arrow-mobile-btn.png" alt="">
+                </div>
+            </div>
+            <div class="rightSide">
+                <div class="mobileBtn" id="bottle">
+                    <img src="img/10_buttons/arrow-mobile-btn-btl.png" alt="">
+                </div>
+                <div class="mobileBtn" id="jump">
+                    <img src="img/10_buttons/arrow-mobile-btn-up.png" alt="">
+                </div>
+            </div>
+
+        </div>
+        <div class="landscapeWarning" id="landscapeWarning"></div>
+
+        <div id="startScreen" class="startScreen stage">
+            <div id="startBtn" class="startBtn pulsating" onclick="init()">
+                <img src="img/10_buttons/play.png" alt="">
+            </div>
+            <div id="loadingScreen" style="display: none;">
+                <div class="loadingCircle"></div>
+            </div>
+            <div class="howToPlay">
+                <div class="htpContainer">
+                    <div class="htpBox">
+                        <img src="img/10_buttons/arrow.png" alt="">
+                        <div class="htpText">Left</div>
+                    </div>
+                    <div class="htpBox">
+                        <img src="img/10_buttons/arrow.png" alt="">
+                        <div class="htpText">Right</div>
+                    </div>
+                    <div class="htpBox">
+                        <img src="img/10_buttons/space.png" alt="">
+                        <div class="htpText">Throw</div>
+                    </div>
+                    <div class="htpBoxJump">
+                        <img src="img/10_buttons/arrow.png" alt="">
+                        <div class="htpText">Jump</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="endScreenLost" class="endScreen">
+               <img src="img/9_intro_outro_screens/game_over/ohnoyoulost!.png" alt="">
+        </div>
+        <div id="endScreenWin" class="endScreen">
+            <img src="img/9_intro_outro_screens/game_over/win.png" alt="">
+        </div>
+
+        <div id="endScreenBtn" class="endScreenBtn" onclick="restartGame()">
+            <img src="img/10_buttons/play.png" alt="">
+        </div>
+
+        <canvas id="canvas" width="720" height="480">
+        </canvas>
+    </div>
+</body>
+
+</html>
